@@ -7,3 +7,30 @@ requires-python = ">=3.13"
 dependencies = [
     "loguru>=0.8.0",
 ]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88          # panjang baris maksimal (standar black)
+target-version = "py313"  # ruff boleh menyarankan sintaks modern Python 3.13
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle: error & warning gaya penulisan
+    "F",       # pyflakes: bug nyata (variabel tak terpakai, nama tak terdefinisi)
+    "I",       # isort: urutan import
+    "UP",      # pyupgrade: ganti sintaks lama ke yang modern
+    "B",       # bugbear: pola yang sering jadi bug
+    "SIM",     # simplify: kode yang bisa disederhanakan
+    "PTH",     # pathlib: pakai Path, bukan os.path
+    "S",       # bandit: pola tidak aman (hardcoded password, eval, shell injection)
+    "RUF",     # rule khusus ruff
+    "C4",      # comprehension yang lebih efisien
+    "T20",     # larang print()
+    "PERF",    # anti-pattern performa
+]
+ignore = ["S101"]  # izinkan assert (nanti dipakai di test)
