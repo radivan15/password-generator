@@ -18,7 +18,7 @@ Throughout Phase 1: every function has type hints (`def generate(length: int) ->
 
 ## Phase 2 — Medium Project
 
-- [ ] Set up `ruff` + `mypy` in `pyproject.toml` → verify: `ruff check .` and `mypy .` clean on existing code
+- [x] Set up `ruff` + `mypy` in `pyproject.toml` → verify: `ruff check .` and `mypy .` clean on existing code
 - [ ] Move password logic to `src/generator.py` as testable pure functions → verify: `main.py` still works via CLI
 - [ ] Write tests in `tests/` with `pytest` (`@pytest.mark.parametrize` for charset combinations & length edge cases) → verify: `pytest tests/ -v` green, coverage ≥ 70% (`pytest --cov=src tests/`)
 - [ ] (Optional) Property-based tests with `hypothesis`: for any length/charset, output length == length and every char is in the charset

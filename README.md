@@ -3,7 +3,7 @@
 A CLI to generate cryptographically secure random passwords, with configurable length and charset.
 
 
-> Status: Phase 1 complete, Phase 2 next
+> Status: Phase 2 in progress (ruff + mypy done, tests next)
 
 ---
 
@@ -34,8 +34,8 @@ With a background in SRE/Cloud Engineering, I'm familiar with secrets management
 | CLI parsing | `argparse` (stdlib) | |
 | Random generator | `secrets` (stdlib) | CSPRNG, not `random` |
 | Logging | loguru | Writes to stderr, never logs password values |
-| Linting & formatting | ruff | Phase 2 |
-| Type checking | mypy | Phase 2 |
+| Linting & formatting | ruff | Includes `S` (bandit) security rules |
+| Type checking | mypy | `strict = true` |
 | Testing | pytest + pytest-cov | Phase 2 |
 | Dependency security scan | pip-audit | Phase 2 |
 | Task runner | Just (`Justfile`) | Phase 2 |
@@ -137,6 +137,18 @@ main.py: error: --length must be a positive integer
 PS> uv run python main.py --no-lowercase --no-uppercase --no-digits --no-symbols
 usage: main.py [-h] [--length LENGTH] [--no-uppercase] [--no-lowercase] [--no-digits] [--no-symbols] [--count COUNT]
 main.py: error: at least one character set must be enabled
+```
+
+---
+
+## Development
+
+Lint, format, and type checks (config in `pyproject.toml`):
+
+```powershell
+uv run ruff check .           # lint (style, bugs, insecure patterns)
+uv run ruff format --check .  # verify formatting; drop --check to apply
+uv run mypy main.py           # strict type checking
 ```
 
 ---
