@@ -34,3 +34,7 @@ select = [
     "PERF",    # anti-pattern performa
 ]
 ignore = ["S101"]  # izinkan assert (nanti dipakai di test)
+
+[tool.mypy]
+strict = true                  # mode paling ketat: semua fungsi wajib ber-type hint
+ignore_missing_imports = true  # jangan error kalau library pihak ketiga tidak punya type info
